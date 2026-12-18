@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101619"><title>Morse Vision — 視覺摩斯解碼器</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main>
+<header><div class="brand"><span class="logo" aria-hidden="true">·−</span><div><h1>Morse Vision</h1><p>視覺摩斯解碼器</p></div></div><span class="status" id="status"><i></i><span id="statusText">鏡頭未啟動</span></span></header>
+<div class="layout">
+<section class="panel camera-panel">
+<div class="panel-head"><h2>手部追蹤</h2><span class="tag" id="fps">等待畫面</span></div>
+<div class="stage" id="stage">
+<video id="video" autoplay muted playsinline></video><canvas id="overlay" aria-hidden="true"></canvas>
+<div id="placeholder"><span class="cam-icon">◎</span><strong>讓鏡頭看見你的手指</strong><span>固定手機，從側面拍攝手指與桌面</span></div>
+<div class="live-label" id="liveLabel" hidden><span id="trackDot"></span><span id="tracking">尋找手部</span></div>
+<div class="cal-overlay" hidden id="calOverlay"><strong id="calTitle"></strong><span id="calTime"></span></div>
+</div>
+<div class="actions"><button class="primary" id="start">啟動鏡頭</button><button id="flip" disabled>切換鏡頭</button><button id="stop" disabled>停止</button></div>
+<div class="calibration"><div class="panel-head"><h3>手指校準</h3><span class="tag" id="calStatus">尚未校準</span></div><p>手掌保持固定，食指抬起與按住桌面時各校準一次。校準時請保持姿勢。</p><div class="actions"><button id="calUp" disabled>1 · 校準抬起</button><button id="calDown" disabled>2 · 校準按下</button><button id="resetCal" disabled>重設</button></div>
+<div class="meter-label"><span>抬起</span><strong id="pressState">等待校準</strong><span>按下</span></div><div class="meter"><div id="meterFill"></div><span></span></div></div>
+<div class="notice" id="notice" role="status">鏡頭畫面只在你的裝置內處理，不會上傳。</div>
+</section>
+<section class="panel decode-panel">
+<div class="panel-head"><h2>即時解碼</h2><span class="tag accent" id="modeTag">手動測試可用</span></div>
+<div class="signal-box"><label>目前訊號</label><div id="signal" aria-live="polite">—</div><div class="signal-bottom"><span id="candidate">等待輸入</span><span id="duration">0 ms</span></div><div class="gap-track"><div id="gapFill"></div></div></div>
+<div class="output-head"><label for="output">解碼文字</label><div class="small-actions"><button id="copy">複製</button><button id="undo">退格</button><button id="clear">清空</button></div></div>
+<textarea id="output" spellcheck="false" placeholder="辨識結果將出現在這裡" rows="5"></textarea>
+<div class="test"><div class="panel-head"><h3>手動測試</h3><button id="demo" class="link">播放 SOS 範例</button></div><button id="manual" class="tap">按住輸入 · 短按 / 長按</button><p>也可使用空白鍵（游標不在輸入框時）。</p></div>
+<div class="settings"><h3>速度與聲音</h3><label class="range-label" for="unit">短訊號基準 <strong id="unitValue">200 ms</strong></label><input id="unit" type="range" min="100" max="500" step="25" value="200"><div class="range-label muted"><span>快</span><span>慢</span></div><div class="timing" id="timing"></div><label class="switch"><input id="sound" type="checkbox" checked>訊號提示音</label></div>
+</section>
+</div>
+<details class="panel reference"><summary>摩斯密碼對照表 <span> A–Z / 0–9</span></summary><div id="alphabet"></div></details>
+<footer>完全在瀏覽器內運算 · 無需登入或付費 API · 使用 MediaPipe Hand Landmarker</footer>
+</main>
+<script type="module" src="./app.js"></script>
+</body></html>
